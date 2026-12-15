@@ -1,0 +1,13 @@
+{
+ "The provided password was incorrect.": "La contraseña ingresada es incorrecta.",
+ "These credentials do not match our records.": "El correo o la contraseña no son correctos.",
+ "Whoops! Something went wrong.": "Ocurrió un error.",
+ "The :attribute field is required.": "El campo :attribute es obligatorio.",
+ "The :attribute field must be a valid email address.": "El campo :attribute debe ser un correo válido.",
+ "The :attribute field must be at least :min characters.": "El campo :attribute debe tener al menos :min caracteres.",
+ "The :attribute field confirmation does not match.": "La confirmación del campo :attribute no coincide.",
+ "Email": "Correo electrónico",
+ "Password": "Contraseña",
+ "Remember me": "Recordarme",
+ "Forgot your password?": "¿Olvidaste tu contraseña?"
+}
