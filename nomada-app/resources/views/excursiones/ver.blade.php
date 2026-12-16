@@ -17,14 +17,10 @@
 
     <div class="grid lg:grid-cols-5 gap-10 mt-6">
         <div class="lg:col-span-3">
-            <div class="rounded-3xl h-72 md:h-96 overflow-hidden {{ $excursion->imagen ? '' : 'fondo' }}">
-                @if($excursion->imagen)
-                    <img src="{{ $excursion->imagen_url }}" alt="{{ $excursion->tituloLocal }}" class="w-full h-full object-cover">
-                @endif
-            </div>
+            @include('partials.galeria', ['imagenes' => $excursion->galeria, 'alt' => $excursion->tituloLocal])
 
             <p class="uppercase tracking-widest text-[#b77a42] text-xs font-bold mt-8">{{ $excursion->destino->nombre }} · {{ $excursion->destino->provincia }}</p>
-            <h1 class="serif text-5xl mt-3">{{ $excursion->tituloLocal }}</h1>
+            <h1 class="serif text-5xl mt-3 leading-tight">{{ $excursion->tituloLocal }}</h1>
             <p class="text-slate-600 text-lg mt-6">{{ $excursion->descripcionLocal }}</p>
 
             <div class="flex gap-8 mt-8 text-sm">
@@ -55,22 +51,22 @@
 
             <div class="flex flex-wrap gap-3 mt-8">
                 <a href="https://www.google.com/maps/search/?api=1&query={{ $lugar }}" target="_blank" rel="noopener"
-                   class="border border-[#102a35] text-[#102a35] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#102a35] hover:text-white">
+                   class="border border-[#102a35] text-[#102a35] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#102a35] hover:text-white transition">
                     {{ __('Ver en mapa') }}
                 </a>
                 <a href="https://wa.me/?text={{ urlencode($textoCompartir) }}" target="_blank" rel="noopener"
-                   class="border border-[#102a35] text-[#102a35] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#102a35] hover:text-white">
+                   class="border border-[#102a35] text-[#102a35] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#102a35] hover:text-white transition">
                     {{ __('Compartir por WhatsApp') }}
                 </a>
                 <button type="button" id="copiar-link"
-                        class="border border-[#102a35] text-[#102a35] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#102a35] hover:text-white">
+                        class="border border-[#102a35] text-[#102a35] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#102a35] hover:text-white transition">
                     {{ __('Copiar link') }}
                 </button>
                 @auth
                     <form method="POST" action="{{ route('favoritos.toggle', $excursion) }}">
                         @csrf
                         <button type="submit"
-                                class="border border-[#a7652f] text-[#a7652f] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#a7652f] hover:text-white">
+                                class="border border-[#a7652f] text-[#a7652f] rounded-full px-5 py-2 text-sm font-semibold hover:bg-[#a7652f] hover:text-white transition">
                             {{ $esFavorito ? '♥ '.__('Quitar de favoritos') : '♡ '.__('Guardar en favoritos') }}
                         </button>
                     </form>
@@ -94,7 +90,7 @@
                         <label class="block text-sm font-semibold">{{ __('Cantidad de personas') }}
                             <input type="number" id="personas" name="personas" min="1" max="10" value="1" required class="block w-full mt-2 border rounded-xl p-3">
                         </label>
-                        <button id="boton-reservar" class="w-full bg-[#102a35] text-white rounded-full py-3 font-bold disabled:opacity-40 disabled:cursor-not-allowed">{{ __('Confirmar reserva') }}</button>
+                        <button id="boton-reservar" class="w-full bg-[#102a35] text-white rounded-full py-3 font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition">{{ __('Confirmar reserva') }}</button>
                     </form>
                 @else
                     <p class="text-sm text-slate-600">{{ __('Ingresá o creá una cuenta para reservar esta experiencia.') }}</p>
@@ -107,12 +103,12 @@
     </div>
 </div>
 
-<div id="barra-reserva" class="fixed bottom-0 inset-x-0 z-40 bg-[#102a35] text-white px-5 py-3 flex items-center justify-between gap-4 shadow-2xl translate-y-full transition-transform duration-300">
+<div id="barra-reserva" class="fixed bottom-0 inset-x-0 z-40 bg-[#14231c] text-white px-5 py-3 flex items-center justify-between gap-4 shadow-2xl translate-y-full transition-transform duration-300">
     <div>
         <p class="text-xs text-slate-300">{{ __('Precio por persona') }}</p>
         <p class="font-bold text-lg">${{ number_format($excursion->precio,0,',','.') }}</p>
     </div>
-    <a href="#reserva" class="bg-[#e6ae69] text-[#102a35] px-6 py-2 rounded-full font-bold">{{ __('Reservar') }}</a>
+    <a href="#reserva" class="bg-[#b5f0c0] text-[#14231c] px-6 py-2 rounded-full font-bold">{{ __('Reservar') }}</a>
 </div>
 
 <section class="max-w-6xl mx-auto px-5 pb-16">

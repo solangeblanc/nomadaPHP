@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class InicioController extends Controller {
  public function index(Request $request) {
   $request->validate(['fecha' => 'nullable|date|after_or_equal:today']);
-  $consulta = Excursion::with('destino')->withAvg('resenas', 'calificacion')->withCount('resenas')->where('activo', true);
+  $consulta = Excursion::with(['destino', 'imagenes'])->withAvg('resenas', 'calificacion')->withCount('resenas')->where('activo', true);
   if ($request->filled('buscar')) $consulta->where('titulo', 'like', '%'.$request->string('buscar').'%');
   if ($request->filled('precio_max')) $consulta->where('precio', '<=', (int) $request->precio_max);
   if ($request->input('duracion') === 'corta') $consulta->where('duracion_horas', '<=', 4);
@@ -20,11 +20,23 @@ class InicioController extends Controller {
   $fecha = $request->input('fecha');
   if ($fecha) $excursiones->getCollection()->transform(function ($e) use ($fecha) { $e->cupos_fecha = $e->cuposDisponibles($fecha); return $e; });
   $favoritosIds = auth()->check() ? Favorito::where('usuario_id', auth()->id())->pluck('excursion_id')->all() : [];
-  return view('inicio', compact('excursiones', 'fecha', 'favoritosIds'));
+  $mapaDestinos = Destino::where('activo', true)->whereNotNull('latitud')->get()
+   ->groupBy('provincia')
+   ->map(function ($grupo) {
+    $primero = $grupo->first();
+    return [
+     'provincia' => $primero->provincia,
+     'nombre' => $grupo->pluck('nombre')->implode(' · '),
+     'lat' => (float) $primero->latitud,
+     'lng' => (float) $primero->longitud,
+     'excursiones' => Excursion::where('activo', true)->whereHas('destino', fn ($q) => $q->where('provincia', $primero->provincia))->count(),
+    ];
+   })->values();
+  return view('inicio', compact('excursiones', 'fecha', 'favoritosIds', 'mapaDestinos'));
  }
  public function show(Excursion $excursion) {
   abort_unless($excursion->activo, 404);
-  $excursion->load('destino');
+  $excursion->load(['destino', 'imagenes']);
   $resenas = $excursion->resenas()->with('usuario')->latest()->get();
   $promedio = $resenas->count() ? round($resenas->avg('calificacion'), 1) : null;
   $reservaParaResenar = auth()->check() ? Reserva::where('usuario_id', auth()->id())

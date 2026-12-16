@@ -23,6 +23,7 @@ Route::post('/contacto', [ContactoController::class, 'enviar'])->name('contacto.
 Route::middleware('auth')->group(function () {
     Route::post('/excursiones/{excursion}/reservar', [ReservaController::class, 'store'])->name('reservas.crear');
     Route::get('/mis-reservas', [ReservaController::class, 'index'])->name('reservas.index');
+    Route::get('/reservas/{reserva}/confirmacion', [ReservaController::class, 'confirmacion'])->name('reservas.confirmacion');
     Route::patch('/mis-reservas/{reserva}/cancelar', [ReservaController::class, 'cancel'])->name('reservas.cancelar');
     Route::get('/reservas/{reserva}/comprobante', [ComprobanteController::class, 'show'])->name('reservas.comprobante');
     Route::post('/reservas/{reserva}/resena', [ResenaController::class, 'store'])->name('reservas.resena');

@@ -10,6 +10,7 @@ class Excursion extends Model {
  public function destino(): BelongsTo { return $this->belongsTo(Destino::class); }
  public function reservas(): HasMany { return $this->hasMany(Reserva::class); }
  public function resenas(): HasMany { return $this->hasMany(Resena::class); }
+ public function imagenes(): HasMany { return $this->hasMany(ImagenExcursion::class)->orderBy('orden'); }
  public function cuposDisponibles(string $fecha): int {
   $ocupados=(int)$this->reservas()->whereDate('fecha',$fecha)->where('estado','confirmada')->sum('personas');
   return max(0,$this->capacidad-$ocupados);
@@ -18,6 +19,11 @@ class Excursion extends Model {
  public function getResumenLocalAttribute(): string { return $this->textoLocal('resumen'); }
  public function getDescripcionLocalAttribute(): string { return $this->textoLocal('descripcion'); }
  public function getImagenUrlAttribute(): ?string { return $this->imagen ? asset('storage/'.$this->imagen) : null; }
+ public function getGaleriaAttribute(): array {
+  $urls = $this->imagenes->map(fn ($i) => asset($i->ruta))->all();
+  if (!$urls && $this->imagen_url) $urls = [$this->imagen_url];
+  return $urls;
+ }
  private function textoLocal(string $campo): string {
   $en = $this->{$campo.'_en'};
   return app()->getLocale() === 'en' && $en ? $en : $this->{$campo};

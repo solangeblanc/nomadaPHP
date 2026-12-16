@@ -37,6 +37,11 @@
 
         details > summary::-webkit-details-marker { display: none; }
 
+        /* Animación de entrada */
+        @keyframes subir { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        .reveal { animation: subir .7s ease both; }
+        @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+
         /* Modo oscuro */
         html:not(.dark) .icono-sol { display: none; }
         html.dark .icono-luna { display: none; }
@@ -58,7 +63,7 @@
         html.dark .bg-red-100 { background-color: #5a2323 !important; color: #fee2e2 !important; }
     </style>
 </head>
-<body class="bg-[#f7f5f0] text-[#1d2b2b] min-h-screen">
+<body class="bg-[#f7f5f0] text-[#1d2b2b] min-h-screen flex flex-col">
     <header class="bg-[#102a35] text-white">
         <div class="max-w-7xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('inicio') }}" class="text-2xl font-bold tracking-wide">NÓMADA<span class="text-[#e6ae69]">.</span></a>
@@ -117,7 +122,7 @@
         </div>
     </header>
 
-    <main>
+    <main class="flex-1">
         @if(session('exito'))
             <div class="max-w-7xl mx-auto px-5 pt-5">
                 <div class="bg-emerald-100 text-emerald-900 p-3 rounded-xl">{{ session('exito') }}</div>
@@ -139,13 +144,33 @@
         @yield('contenido')
     </main>
 
-    <footer class="mt-20 bg-[#102a35] text-white">
-        <div class="max-w-7xl mx-auto px-5 py-10 flex flex-wrap justify-between gap-4">
-            <div>
-                <strong class="text-xl">NÓMADA.</strong>
-                <p class="text-sm text-slate-300 mt-2">{{ __('Experiencias para descubrir Argentina.') }}</p>
+    <footer class="mt-24 bg-[#14231c] text-white">
+        <div class="max-w-7xl mx-auto px-5 py-14 grid gap-10 md:grid-cols-4">
+            <div class="md:col-span-2">
+                <strong class="text-2xl">NÓMADA<span class="text-[#b5f0c0]">.</span></strong>
+                <p class="text-sm text-slate-300 mt-3 max-w-sm">{{ __('Experiencias para descubrir Argentina.') }}</p>
             </div>
-            <p class="text-sm text-slate-300">{{ __('Proyecto demostrativo de portfolio · PHP + Laravel') }}</p>
+            <div>
+                <p class="text-xs uppercase tracking-widest text-[#b5f0c0] font-bold">{{ __('Navegación') }}</p>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li><a href="{{ route('inicio') }}" class="hover:text-[#b5f0c0]">{{ __('Explorar') }}</a></li>
+                    <li><a href="{{ route('contacto') }}" class="hover:text-[#b5f0c0]">{{ __('Contacto') }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-widest text-[#b5f0c0] font-bold">{{ __('Cuenta') }}</p>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li><a href="{{ route('login') }}" class="hover:text-[#b5f0c0]">{{ __('Ingresar') }}</a></li>
+                    <li><a href="{{ route('reservas.index') }}" class="hover:text-[#b5f0c0]">{{ __('Mis reservas') }}</a></li>
+                    <li><a href="{{ route('favoritos.index') }}" class="hover:text-[#b5f0c0]">{{ __('Favoritos') }}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-5 py-5 text-xs text-slate-400 flex flex-wrap justify-between gap-2">
+                <span>{{ __('Proyecto demostrativo de portfolio · PHP + Laravel') }}</span>
+                <span>© {{ date('Y') }} Nómada</span>
+            </div>
         </div>
     </footer>
 
